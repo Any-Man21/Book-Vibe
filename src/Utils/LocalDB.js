@@ -20,5 +20,23 @@ const addReadListToLocalDB = (book)=>{
 
 }
 
+const getAllWishListToLocalDB = ()=>{
+    const allWishList = localStorage.getItem("wishList");
+    if(allWishList) return JSON.parse(allWishList);
 
-export {getAllReadListFromLocalDB, addReadListToLocalDB}
+    return [];
+}
+
+const addWishListToLocalDB = (book)=>{
+    const allBooksWish = getAllWishListToLocalDB();
+    const isAlreadyExistWish = allBooksWish.find((item) => item.bookId === book.bookId);
+    if(!isAlreadyExistWish){
+        allBooksWish.push(book);
+        localStorage.setItem("wishList", JSON.stringify(allBooksWish));
+
+    }
+    
+}
+
+
+export {getAllReadListFromLocalDB, addReadListToLocalDB, getAllWishListToLocalDB, addWishListToLocalDB};

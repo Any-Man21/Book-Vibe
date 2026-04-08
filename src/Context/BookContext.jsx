@@ -3,20 +3,28 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 import {
   addReadListToLocalDB,
+  addWishListToLocalDB,
   getAllReadListFromLocalDB,
+  getAllWishListToLocalDB,
 } from "../Utils/LocalDB";
 
 export const BookContext = createContext();
 
 const BookProvider = ({ children }) => {
-  const [storedBooks, setStoredBooks] = useState(() =>
-    getAllReadListFromLocalDB(),
+  const [storedBooks, setStoredBooks] = useState(
+    () => getAllReadListFromLocalDB(),
+    getAllWishListToLocalDB(),
   );
   const [wishList, setWishList] = useState([]);
 
   useEffect(() => {
     const getReadListFromLocalDB = getAllReadListFromLocalDB();
     setStoredBooks(getReadListFromLocalDB);
+  }, []);
+
+  useEffect(() => {
+    const getWishListFromLocalDB = getAllWishListToLocalDB();
+    setWishList(getWishListFromLocalDB);
   }, []);
 
   const handleMarkAsRead = (currentBook) => {
@@ -32,7 +40,13 @@ const BookProvider = ({ children }) => {
     }
   };
 
+  useEffect(() => {
+    const getWishListFromLocalDB = getAllWishListToLocalDB();
+    setWishList(getWishListFromLocalDB);
+  }, []);
+
   const handleWishList = (currentBook) => {
+    addWishListToLocalDB(currentBook);
     const isExistingInReadList = storedBooks.find(
       (book) => book.bookId === currentBook.bookId,
     );
